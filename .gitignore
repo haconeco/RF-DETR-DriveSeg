@@ -1,0 +1,17 @@
+data
+data/images/*
+data/images/train/*
+data/images/valid/*
+data/images/test/*
+data/images/annotations/*
+data/images/annotations/train/*
+data/images/annotations/valid/*
+data/images/annotations/test/*
+data/images/annotations/train/_annotations.coco.json
+data/images/annotations/valid/_annotations.coco.json
+data/images/annotations/test/_annotations.coco.json
+
+output
+.venv
+*.jpg
+*.png
