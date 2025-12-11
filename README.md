@@ -60,9 +60,25 @@ For known limitations and constraints, see [LIMITATION.md](LIMITATION.md).
 
 ## Directory Structure
 
-- `rf-detr/`: The RF-DETR codebase (modified).
+## Runtime Patching Strategy
+
+This repository utilizes a **Runtime Patching** strategy to enable training on the DriveSeg dataset without modifying the `rf-detr` submodule directly. The upstream `rf-detr` repository lacks certain necessary arguments and configurations (e.g., DINOv2 windowed attention settings, segmentation head switches).
+
+To address this:
+1.  The `rf-detr` submodule is kept clean (linked to the upstream commit).
+2.  Modified versions of `main.py` and `coco.py` are stored in the `patches/` directory.
+3.  During training execution (`run_training.sh` or `run_training.ps1`), these patches are mounted into the container, overlaying the original files at runtime.
+
+This allows us to maintain a clean dependency structure while injecting the required functionality.
+
+## Directory Structure
+
+- `rf-detr/`: The RF-DETR codebase (clean submodule).
+- `patches/`: Contains modified files (`main.py`, `coco.py`) injected at runtime.
 - `data/`: Contains the RLMD dataset in Roboflow/COCO format.
 - `output/`: Directory where training logs and weights are saved.
+- `run_training.sh`: Linux Bash script for training.
+- `run_training.ps1`: Windows PowerShell script for training.
 - `download_data.py`: Script to download and prepare the dataset.
 - `Dockerfile`: Environment definition.
 - `HISTORY.md`: Record of code modifications.
